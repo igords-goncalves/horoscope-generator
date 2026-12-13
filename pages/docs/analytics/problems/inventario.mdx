@@ -1,3 +1,10 @@
+import DocsLayout from '@/components/DocsLayout';
+
+export default function DocsIndex({ children }) {
+  return <DocsLayout>{children}</DocsLayout>;
+}
+
+
 # Inventário de Problemas - Horoscope Generator
 ## Data: Janeiro 2025
 
@@ -45,12 +52,12 @@ Este documento cataloga problemas identificados através de análise de dados (f
 **Impacto estimado:** 22% de abandono em horários de pico
 
 ### Métricas-chave
-- P95 latency: 3.8s (target: <2s)
-- LCP: 2.8s (target: <2.5s)
+- P95 latency: 3.8s (target: menor que 2s)
+- LCP: 2.8s (target: menor que 2.5s)
 
 ### Hipóteses para teste
 1. **H1:** Lazy-load de analytics reduzirá FID em 60%
-2. **H2:** Otimizar SVGs reduzirá LCP para <2s
+2. **H2:** Otimizar SVGs reduzirá LCP para menor que 2s
 3. **H3:** Skeleton loading reduzirá perceived latency
 
 ---

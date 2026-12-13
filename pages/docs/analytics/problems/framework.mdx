@@ -1,15 +1,23 @@
+import DocsLayout from '@/components/DocsLayout';
+
+export default function DocsIndex({ children }) {
+  return <DocsLayout>{children}</DocsLayout>;
+}
+
+
 # Framework para Criação de Hipóteses
 
 ## Estrutura Base
 
 Toda hipótese deve seguir o formato:
 
-```
+```text
 Nós acreditamos que [MUDANÇA]
 Para [PERSONA]
 Resultará em [MÉTRICA]
 Saberemos que foi bem-sucedida quando [CRITÉRIO DE SUCESSO]
 ```
+___
 
 ## Exemplo Completo
 
@@ -20,7 +28,7 @@ Saberemos que foi bem-sucedida quando [CRITÉRIO DE SUCESSO]
 **Resultará em** aumento de 20% na conversion rate de `Page Viewed` → `Date Selected`  
 **Saberemos que foi bem-sucedida quando** atingirmos:
 - Date Selected rate: 42% → 50%+ (primários dias)
-- Abandono <15s: 47% → 35%
+- Abandono menor que 15s: 47% → 35%
 - Mobile completion: 28% → 38%
 
 ---
@@ -42,7 +50,7 @@ Saberemos que foi bem-sucedida quando:
 **Métricas de sucesso:**
 - Primary: `Date Selected` rate
 - Secondary: `Error rate`, `Time to first interaction`
-- Guardrail: Page bounce rate <5% increase
+- Guardrail: Page bounce rate menor que 5% increase
 
 ---
 

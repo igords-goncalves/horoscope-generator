@@ -43,21 +43,22 @@ const navigation = [
       },
     ],
   },
-  {
-    title: "Registro de Decisões Técnicas (ADR)",
-    links: [
-      { title: "Decisões Técnicas", href: "/docs/engineering/decisions" },
-    ],
-  },
-  {
-    title: "Diagramas de Arquitetura",
-    links: [
-      {
-        title: "Diagrama de Componentes",
-        href: "/docs/architecture/diagrams/",
-      },
-    ],
-  },
+  // TODO: Remover comentário na fase de implementação de nova arquitetura
+  // {
+  //   title: "Registro de Decisões Técnicas (ADR)",
+  //   links: [
+  //     { title: "Decisões Técnicas", href: "/docs/engineering/decisions" },
+  //   ],
+  // },
+  // {
+  //   title: "Diagramas de Arquitetura",
+  //   links: [
+  //     {
+  //       title: "Diagrama de Componentes",
+  //       href: "/docs/architecture/diagrams/",
+  //     },
+  //   ],
+  // },
   {
     title: "Pesquisa e Descoberta",
     links: [

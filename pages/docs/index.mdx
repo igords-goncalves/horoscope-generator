@@ -1,12 +1,9 @@
-import DocsLayout from '@/components/DocsLayout';
+import DocsLayout from "@/components/DocsLayout";
 
-export default function DocsIndex({ children }) {
-  return <DocsLayout>{children}</DocsLayout>;
-}
-
+<DocsLayout>
 # 📚 Documentação Horoscope Generator
 
-Bem-vindo à documentação completa do projeto **Horoscope Generator**! 
+Bem-vindo à documentação completa do projeto **Horoscope Generator**!
 
 Este é um centro centralizado de conhecimento que substitui ferramentas externas como Trello, Jira e Notion, mantendo tudo versionado junto com o código.
 
@@ -15,24 +12,29 @@ ___
 ## 🎯 O que você encontra aqui:
 
 ### 📱 Conceito do App
-- [Visão Geral do App](/docs/app-concept) - Arquitetura, decisões técnicas e visão do produto
+- [Visão Geral do App](/docs/product/vision) - Visão do produto
+- [Roadmap do Produto](/docs/product/roadmap) - Roadmap do produto
+- [Personas](/docs/product/personas) - Personas dos usuários
 
 ### 📊 Analytics
-- [Plano de Analytics](/docs/analytics/analytics-plan) - Estratégia de tracking e métricas
-- [Eventos](/docs/analytics/events) - Catálogo completo de eventos implementados
-- [Plano de Experimentos](/docs/analytics/experiment-plan) - A/B tests e feature flags
+- [Plano de Analytics](/docs/product/analytics/analytics-plan) - Estratégia de tracking e métricas
+- [Eventos](/docs/product/analytics/events) - Catálogo completo de eventos implementados
 
-### 🚀 Features
-- [Visão Geral](/docs/app-features) - Overview de todas as features
-- [Acessibilidade](/docs/app-features/accessibility)
-- [Analytics](/docs/app-features/analytics)
-- [Experimentos](/docs/app-features/experiments)
-- [Performance](/docs/app-features/performance)
+### 🚀 Arquitetura & Engenharia
+- [Visão Geral](/docs/architecture/architecture-overview) - Overview da arquitetura do projeto
+- [Modelo de Domínio](/docs/architecture/domain-model) - Entidades e relações do sistema
+- [Diretrizes de Desenvolvimento](/docs/engineering/development-guidelines) - Convenções e padrões de código
+- [Estratégia de Testes](/docs/engineering/testing-strategy) - Como escrever testes unitários e E2E
+
+### 📝 Registro de Decisões Técnicas (ADR)
+- [Decisões Técnicas](/docs/engineering/decisions) - Registro de decisões importantes durante o desenvolvimento
+
+### 🍇 Digramas de Arquitetura
+- [Diagrama de Componentes](/docs/architecture/diagrams/) - Diagrama de arquitetura de alto nível do sistema
 
 ### 🔍 Pesquisa e Descoberta
-- [Framework de Hipóteses](/docs/analytics/problems/framework)
-- [Inventário de Problemas](/docs/analytics/problems/inventario)
-- [Personas](/docs/analytics/problems/personas)
+- [Roadmap de Aprendizados](/docs/learning/learning-roadmap) - Aprendizados e pesquisas realizadas
+- [Lições Aprendidas](/docs/learning/lessons-learned) - Lições aprendidas durante o desenvolvimento
 
 ## 🌟 Por que MDX?
 
@@ -55,10 +57,12 @@ Esta documentação usa **MDX**, que combina Markdown com React. Isso significa 
 Ao adicionar novas features ou mudanças:
 
 1. Atualize a documentação relevante
-2. Adicione novos eventos em `/docs/analytics/events`
-3. Documente decisões técnicas em `/docs/app-concept`
-4. Registre problemas e hipóteses em `/docs/analytics/problems/`
+2. Adicione novos eventos em `/docs/analytics/events/`
+3. Documente decisões técnicas em `/docs/engineering/decisions/`
+4. Registre problemas e hipóteses em `/docs/learning/learning-roadmap/`
 
 ---
 
 **Última atualização:** {new Date().toLocaleDateString('pt-BR')}
+
+</DocsLayout>

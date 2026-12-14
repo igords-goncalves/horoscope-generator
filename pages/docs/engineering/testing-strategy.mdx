@@ -4,7 +4,7 @@ import DocsLayout from '@/components/DocsLayout';
 
 # 🧪 Estratégias de Testes (Jest vs Cypress)
 
-Este documento descreve como os arquivos de especificação Gherkin em `docs/app-features/*.feature` devem ser convertidos em testes automatizados usando:
+Este documento descreve como os arquivos de especificação de cenários (antes em Gherkin) em `pages/docs/engineering/features/*.md` devem ser convertidos em testes automatizados usando:
 
 - Testes unitários/componentes: Jest + React Testing Library
 - Testes end-to-end (E2E): Cypress
@@ -18,7 +18,7 @@ Use as tags nas features para orientar a conversão:
 
 ## Convenções de projetos e caminhos sugeridos
 
-- Features (documentação Gherkin): `docs/app-features/*.feature`
+- Features (documentação Gherkin): `pages/docs/engineering/features/*.md`
 - Testes Jest (unit/component): `__test__/*.spec.tsx` ou `__test__/unit/*.spec.ts`
 - Testes Cypress (E2E): `cypress/e2e/*.spec.ts`
 - Helpers/mocks para analytics: `__test__/mocks/amplitudeMock.ts` e `cypress/support/analytics.ts`

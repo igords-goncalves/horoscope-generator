@@ -1,6 +1,6 @@
-import Link from 'next/link';
-import { useRouter } from 'next/router';
-import { ReactNode } from 'react';
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { ReactNode } from "react";
 
 interface DocsLayoutProps {
   children: ReactNode;
@@ -8,35 +8,65 @@ interface DocsLayoutProps {
 
 const navigation = [
   {
-    title: 'Conceito',
+    title: "Conceito do App",
     links: [
-      { title: 'Visão Geral do App', href: '/docs/app-concept' },
+      { title: "Visão Geral do App", href: "/docs/product/vision" },
+      { title: "Roadmap do Produto", href: "/docs/product/roadmap" },
+      { title: "Personas", href: "/docs/product/personas" },
     ],
   },
   {
-    title: 'Analytics',
+    title: "Analytics",
     links: [
-      { title: 'Plano de Analytics', href: '/docs/analytics/analytics-plan' },
-      { title: 'Eventos', href: '/docs/analytics/events' },
-      { title: 'Plano de Experimentos', href: '/docs/analytics/experiment-plan' },
+      {
+        title: "Plano de Analytics",
+        href: "/docs/product/analytics/analytics-plan",
+      },
+      { title: "Eventos", href: "/docs/product/analytics/events" },
     ],
   },
   {
-    title: 'Features',
+    title: "Arquitetura e Engenharia",
     links: [
-      { title: 'Visão Geral', href: '/docs/features' },
-      { title: 'Acessibilidade', href: '/docs/features/accessibility' },
-      { title: 'Analytics', href: '/docs/features/analytics' },
-      { title: 'Experimentos', href: '/docs/features/experiments' },
-      { title: 'Performance', href: '/docs/features/performance' },
+      {
+        title: "Visão Geral",
+        href: "/docs/architecture/architecture-overview",
+      },
+      { title: "Modelo de Domínio", href: "/docs/architecture/domain-model" },
+      {
+        title: "Diretrizes de Desenvolvimento",
+        href: "/docs/engineering/development-guidelines",
+      },
+      {
+        title: "Estratégia de Testes",
+        href: "/docs/engineering/testing-strategy",
+      },
     ],
   },
+  // TODO: Remover comentário na fase de implementação de nova arquitetura
+  // {
+  //   title: "Registro de Decisões Técnicas (ADR)",
+  //   links: [
+  //     { title: "Decisões Técnicas", href: "/docs/engineering/decisions" },
+  //   ],
+  // },
+  // {
+  //   title: "Diagramas de Arquitetura",
+  //   links: [
+  //     {
+  //       title: "Diagrama de Componentes",
+  //       href: "/docs/architecture/diagrams/",
+  //     },
+  //   ],
+  // },
   {
-    title: 'Problemas',
+    title: "Pesquisa e Descoberta",
     links: [
-      { title: 'Framework de Hipóteses', href: '/docs/analytics/problems/framework' },
-      { title: 'Inventário de Problemas', href: '/docs/analytics/problems/inventario' },
-      { title: 'Personas', href: '/docs/analytics/problems/personas' },
+      {
+        title: "Roadmap de Aprendizados",
+        href: "/docs/learning/learning-roadmap",
+      },
+      { title: "Lições Aprendidas", href: "/docs/learning/lessons-learned" },
     ],
   },
 ];
@@ -50,16 +80,17 @@ export default function DocsLayout({ children }: DocsLayoutProps) {
         <aside className="w-64 min-h-screen border-r border-gray-200 dark:border-gray-800 p-6 overflow-y-auto">
           <Link href="/docs" className="block mb-8">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-              📚 Documentação
+              Documentação
             </h2>
           </Link>
 
           <nav className="space-y-8">
             {navigation.map((section) => (
               <div key={section.title}>
-                <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
+                <h3 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-3">
                   {section.title}
                 </h3>
+                <hr />
                 <ul className="space-y-2">
                   {section.links.map((link) => {
                     const isActive = router.pathname === link.href;
@@ -69,8 +100,8 @@ export default function DocsLayout({ children }: DocsLayoutProps) {
                           href={link.href}
                           className={`block px-3 py-2 rounded-md text-sm transition-colors ${
                             isActive
-                              ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-medium'
-                              : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'
+                              ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-medium"
+                              : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
                           }`}
                         >
                           {link.title}

@@ -1,0 +1,315 @@
+import DocsLayout from '@/components/DocsLayout';
+import AnalyticsService from '@/services/Analytics.service';
+
+export const metricRows = [
+  { metric: 'Taxa de Conversão', description: '% usuários que geram signos', tool: 'Amplitude' },
+  { metric: 'Tempo de Engajamento', description: 'Tempo médio na página', tool: 'GA4 + Hotjar' },
+  { metric: 'Taxa de Compartilhamento', description: '% que compartilham', tool: 'Amplitude' },
+  { metric: 'Taxa de Erro', description: '% requisições com falha', tool: 'Amplitude' },
+];
+
+export const architectureRows = [
+  {
+    file: 'services/AmplitudeInitializer.service.ts',
+    href: '/services/AmplitudeInitializer.service.ts',
+    responsibility: 'Inicialização do SDK Amplitude',
+  },
+  {
+    file: 'services/Analytics.service.ts',
+    href: '/services/Analytics.service.ts',
+    responsibility: 'Wrapper unificado com métodos centralizados',
+  },
+  {
+    file: 'types/events.ts',
+    href: '/types/events.ts',
+    responsibility: 'Tipos TypeScript para eventos',
+  },
+  {
+    file: 'constants/events.ts',
+    href: '/constants/events.ts',
+    responsibility: 'Constantes de nomes de eventos',
+  },
+  {
+    file: 'docs/product/analytics/events.mdx',
+    href: '/docs/product/analytics/events',
+    responsibility: 'Catálogo canônico de eventos',
+  },
+];
+
+export const acceptanceRows = [
+  {
+    scenario: 'Selecionar data',
+    verification: [
+      { text: 'select_date', code: true },
+      { text: ' disparado com ' },
+      { text: 'value', code: true },
+    ],
+  },
+  {
+    scenario: 'Clicar gerar',
+    verification: [
+      { text: 'click_generate', code: true },
+      { text: ' seguido de ' },
+      { text: 'sign_view', code: true },
+    ],
+  },
+  {
+    scenario: 'Compartilhar',
+    verification: [
+      { text: 'share_click', code: true },
+      { text: ' com ' },
+      { text: 'platform', code: true },
+    ],
+  },
+  {
+    scenario: 'Erro API',
+    verification: [
+      { text: 'error_occurred', code: true },
+      { text: ' com ' },
+      { text: 'error_message', code: true },
+    ],
+  },
+  {
+    scenario: 'Sem consentimento',
+    verification: [{ text: 'Nenhum evento enviado' }],
+  },
+];
+
+<DocsLayout>
+
+# 📊 Plano de Analytics
+
+Este documento define a estratégia completa de instrumentação e coleta de dados para **Amplitude**, **GA4** (via GTM) e **Hotjar**.
+
+---
+
+## 🎯 Objetivos de Alto Nível
+
+### O que será medido:
+
+- ✅ **Conversão:** Usuário gera um signo e visualiza resultado
+- ✅ **Engajamento:** Visualizações, tempo na página, interações
+- ✅ **Erros:** Falhas na API, validações, crashes
+- ✅ **Funil:** `date_select` → `click_generate` → `sign_view` → `share`
+- ✅ **Experimentos:** A/B tests com feature flags
+
+### Métricas-chave:
+
+<table className="table-auto border-collapse border border-gray-300 dark:border-gray-700 w-full text-left">
+  <thead className="bg-gray-100 dark:bg-gray-800">
+    <tr>
+      <th>Métrica</th>
+      <th>Descrição</th>
+      <th>Ferramenta</th>
+    </tr>
+  </thead>
+  <tbody>
+    {metricRows.map((row) => (
+      <tr key={row.metric}>
+        <td>{row.metric}</td>
+        <td>{row.description}</td>
+        <td>{row.tool}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+---
+
+## 🏗️ Arquitetura de Instrumentação
+
+### Arquivos e Responsabilidades
+
+<table className="table-auto border-collapse border border-gray-300 dark:border-gray-700 w-full text-left">
+  <thead className="bg-gray-100 dark:bg-gray-800">
+    <tr>
+      <th>Arquivo</th>
+      <th>Responsabilidade</th>
+    </tr>
+  </thead>
+  <tbody>
+    {architectureRows.map((row) => (
+      <tr key={row.file}>
+        <td>
+          <a href={row.href}>
+            <code>{row.file}</code>
+          </a>
+        </td>
+        <td>{row.responsibility}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+### Métodos do Analytics Service
+
+```typescript
+class AnalyticsService {
+  Tracking de eventos
+  trackEvent(eventName: string, properties?: object): void
+  
+  // Identificação de usuário
+  identify(userId: string, properties?: object): void
+  
+  // Page views
+  pageView(path: string, properties?: object): void
+  
+  // Controle de consentimento
+  enable(): Promise<void>
+  disable(): void
+}
+```
+
+---
+
+## 🔐 Consentimento & Privacidade
+
+### Requisitos GDPR/CCPA
+
+- ❌ **Nunca** enviar PII sem consentimento explícito
+- ✅ Implementar banner de consentimento
+- ✅ Respeitar opt-out do usuário
+- ✅ Armazenar preferências em `localStorage`
+
+### Implementação
+
+```typescript
+// Verificar consentimento antes de inicializar
+useEffect(() => {
+  const hasConsent = localStorage.getItem('analytics_consent');
+  if (hasConsent === 'true') {
+    AnalyticsService.getInstance().enable();
+  }
+}, []);
+```
+---
+
+## 🌍 Variáveis de Ambiente
+
+Adicione ao \`.env.local\`:
+
+```bash
+# Amplitude
+NEXT_PUBLIC_AMPLITUDE_API_KEY=your_key_here
+
+# Google Tag Manager
+NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
+
+# Hotjar
+NEXT_PUBLIC_HOTJAR_ID=1234567
+
+# App Info
+NEXT_PUBLIC_APP_VERSION=1.0.0
+NEXT_PUBLIC_ENV=production
+```
+
+---
+
+## 📈 Integração com GTM / dataLayer
+
+### Push de Eventos
+
+```typescript
+// No Analytics.service.ts
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+  event: eventName,
+  ...properties
+});
+```
+
+### Eventos GTM Configurados
+
+- `click_generate`
+- `sign_view`
+- `share_click`
+- `error_occurred`
+
+---
+
+## 🧪 Testes e Q&A
+
+### Testes Unitários
+
+```typescript
+// __tests__/analytics.spec.ts
+it('should track click_generate event', () => {
+  const trackSpy = jest.spyOn(AnalyticsService, 'trackEvent');
+  fireEvent.click(generateButton);
+  expect(trackSpy).toHaveBeenCalledWith('click_generate', {
+    date: '1990-01-01'
+  });
+});
+```
+
+### Testes E2E
+
+- Validar entries no `dataLayer`
+- Confirmar eventos no Amplitude Debug View
+- Verificar gravações no Hotjar
+
+### Mocks
+
+Arquivo: `__mocks__/analytics.ts`
+
+```typescript
+export const AnalyticsService = {
+  trackEvent: jest.fn(),
+  identify: jest.fn(),
+  pageView: jest.fn(),
+};
+```
+
+---
+
+## ⚡ Performance
+
+### Boas Práticas
+
+- ✅ Usar \`navigator.sendBeacon\` para eventos críticos no unload
+- ✅ Batching de eventos para reduzir requisições
+- ✅ Envio assíncrono, sem bloquear render
+- ✅ Retry automático com exponential backoff
+
+---
+
+## ✅ Critérios de Aceitação
+
+
+<table className="table-auto border-collapse border border-gray-300 dark:border-gray-700 w-full text-left">
+  <thead className="bg-gray-100 dark:bg-gray-800">
+    <tr>
+      <th>Cenário</th>
+      <th>Verificação</th>
+    </tr>
+  </thead>
+  <tbody>
+    {acceptanceRows.map((row) => (
+      <tr key={row.scenario}>
+        <td>{row.scenario}</td>
+        <td>
+          {row.verification.map((part, index) =>
+            part.code ? <code key={index}>{part.text}</code> : <span key={index}>{part.text}</span>,
+          )}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+
+---
+
+## 🔗 Links Relacionados
+
+- [Catálogo de Eventos](/docs/analytics/events)
+- [Plano de Experimentos](/docs/analytics/experiment-plan)
+- [Documentação Amplitude](https://www.docs.developers.amplitude.com/)
+
+---
+
+**Status:** ✅ Implementado  
+**Versão:** 1.0.0  
+**Última revisão:** Dezembro 2025
+
+</DocsLayout>

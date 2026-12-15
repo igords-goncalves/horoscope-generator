@@ -46,4 +46,3 @@ Feature: Consulta de signo
 		Given que eu submeti uma consulta válida
 		Then deve aparecer um indicador de loading (IsLoadingContext)
 		And após a resposta o foco deve ser direcionado para o resultado (para facilitar navegação por teclado)
-

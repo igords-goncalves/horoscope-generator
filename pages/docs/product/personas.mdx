@@ -1,11 +1,41 @@
 import DocsLayout from '@/components/DocsLayout';
 
-export default function DocsIndex({ children }) {
-  return <DocsLayout>{children}</DocsLayout>;
-}
+export const priorityRows = [
+  {
+    persona: 'Maria',
+    problem: 'P1 (UX Formulário)',
+    solution: 'Simplificar input',
+    impact: '🔴 Alto',
+  },
+  {
+    persona: 'João',
+    problem: 'P2 (Share)',
+    solution: 'Melhorar feedback',
+    impact: '🟡 Médio',
+  },
+  {
+    persona: 'Ana',
+    problem: 'P3 (Performance)',
+    solution: 'Otimizar assets',
+    impact: '🔴 Alto',
+  },
+  {
+    persona: 'Pedro',
+    problem: 'P4 (Cúspide)',
+    solution: 'Educação/tooltip',
+    impact: '🟡 Médio',
+  },
+  {
+    persona: 'Camila',
+    problem: 'P5 (Retenção)',
+    solution: 'Save/reminder',
+    impact: '🟠 Médio-Alto',
+  },
+];
 
+<DocsLayout>
 
-# Personas - Horoscope Generator
+# 👥 Personas - Horoscope Generator
 
 ## Maria - A Curiosa Casual
 **Demografia:**
@@ -181,10 +211,25 @@ export default function DocsIndex({ children }) {
 
 ## Resumo de Prioridades por Persona
 
-| Persona  | Problema Principal | Solução Sugerida | Impact |
-|----------|-------------------|------------------|---------|
-| Maria    | P1 (UX Formulário) | Simplificar input | 🔴 Alto |
-| João     | P2 (Share)         | Melhorar feedback | 🟡 Médio |
-| Ana      | P3 (Performance)   | Otimizar assets   | 🔴 Alto |
-| Pedro    | P4 (Cúspide)       | Educação/tooltip  | 🟡 Médio |
-| Camila   | P5 (Retenção)      | Save/reminder     | 🟠 Médio-Alto |
+<table className="table-auto border-collapse border border-gray-300 dark:border-gray-700 w-full text-left">
+  <thead className="bg-gray-100 dark:bg-gray-800">
+    <tr >
+      <th>Persona</th>
+      <th>Problema Principal</th>
+      <th>Solução Sugerida</th>
+      <th>Impact</th>
+    </tr>
+  </thead>
+  <tbody>
+    {priorityRows.map((row) => (
+      <tr key={row.persona}>
+        <td>{row.persona}</td>
+        <td>{row.problem}</td>
+        <td>{row.solution}</td>
+        <td>{row.impact}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+</DocsLayout>
